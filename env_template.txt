@@ -1,0 +1,36 @@
+# Copy this file to .env and fill in your credentials
+
+# Database Credentials
+POSTGRES_HOST=localhost
+POSTGRES_PORT=5432
+POSTGRES_DB=feedback_db
+POSTGRES_USER=postgres
+POSTGRES_PASSWORD=your_password_here
+
+# MongoDB Credentials
+MONGODB_HOST=localhost
+MONGODB_PORT=27017
+MONGODB_DB=feedback_raw
+
+# Message Queue
+KAFKA_BOOTSTRAP_SERVERS=localhost:9092
+RABBITMQ_HOST=localhost
+RABBITMQ_PORT=5672
+RABBITMQ_USER=guest
+RABBITMQ_PASSWORD=guest
+
+# Cloud Storage (Optional)
+AWS_ACCESS_KEY_ID=
+AWS_SECRET_ACCESS_KEY=
+AWS_REGION=us-east-1
+AZURE_STORAGE_CONNECTION_STRING=
+GCP_PROJECT_ID=
+GCP_CREDENTIALS_PATH=
+
+# Model Settings
+MODEL_CACHE_DIR=./models/cache
+USE_GPU=true
+
+
+
+

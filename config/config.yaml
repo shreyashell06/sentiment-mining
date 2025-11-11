@@ -1,0 +1,66 @@
+# Configuration file for E-Consultation Feedback Analysis
+
+# Model Configuration
+model:
+  name: "bert-base-uncased"
+  sentiment_model_name: "cardiffnlp/twitter-roberta-base-sentiment-latest"
+  urgency_model_name: "distilbert-base-uncased"
+  max_length: 512
+  batch_size: 16
+  device: "cuda"  # or "cpu"
+  
+# Aspect-Based Sentiment Analysis
+absa:
+  aspects:
+    - "service_quality"
+    - "response_time"
+    - "doctor_expertise"
+    - "platform_usability"
+    - "pricing"
+    - "overall_satisfaction"
+  
+# Urgency Detection
+urgency:
+  levels:
+    - "low"
+    - "medium"
+    - "high"
+    - "critical"
+  threshold_high: 0.7
+  threshold_critical: 0.9
+
+# Database Configuration
+database:
+  postgresql:
+    host: "localhost"
+    port: 5432
+    database: "feedback_db"
+    user: "postgres"
+    password: ""  # Set via .env
+    
+  mongodb:
+    host: "localhost"
+    port: 27017
+    database: "feedback_raw"
+
+# Message Queue Configuration
+message_queue:
+  type: "kafka"  # or "rabbitmq"
+  kafka:
+    bootstrap_servers: "localhost:9092"
+    topic: "feedback_data"
+    consumer_group: "sentiment_analyzer"
+  
+  rabbitmq:
+    host: "localhost"
+    port: 5672
+    queue: "feedback_queue"
+    exchange: "feedback_exchange"
+
+# Dashboard Configuration
+dashboard:
+  title: "E-Consultation Feedback Analysis"
+  page_size: 50
+  refresh_interval: 30  # seconds
+
+
